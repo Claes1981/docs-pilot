@@ -1,0 +1,58 @@
+# DocsPilot stack — skeleton (course week 2).
+# All services run placeholders; the real code lands in weeks 3–4.
+#
+#   docker compose up -d              # start the stack (ui on :8080, api on :8000)
+#   docker compose run --rm ingest    # one-shot: ingest the document corpus
+#   docker compose down               # stop
+
+name: docspilot
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/api/Dockerfile
+    container_name: docspilot-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./docs/corpus:/docs:ro     # the markdown corpus
+      - models:/models             # GGUF files, downloaded once (gitignored)
+      - vectorstore:/data          # the vector index, built by ingest
+    environment:
+      - DOCS_DIR=/docs
+      - MODEL_PATH=/models/answer-model.gguf
+      - EMBED_MODEL_PATH=/models/embed-model.gguf
+    # Week 3: FastAPI app + a llama.cpp server for the answer model
+    # (started by an entrypoint script in the same container).
+
+  ingest:
+    build:
+      context: .
+      dockerfile: deploy/ingest/Dockerfile
+    container_name: docspilot-ingest
+    volumes:
+      - ./docs/corpus:/docs:ro
+      - models:/models
+      - vectorstore:/data
+    environment:
+      - DOCS_DIR=/docs
+      - EMBED_MODEL_PATH=/models/embed-model.gguf
+    # One-shot job: docker compose run --rm ingest
+    # Week 3: structural chunking on Markdown headers -> embed -> index.
+    # The embedding model must stay identical at query time.
+
+  ui:
+    build:
+      context: .
+      dockerfile: deploy/ui/Dockerfile
+    container_name: docspilot-ui
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    # Week 3: real chat UI calling POST /ask on the api service.
+
+volumes:
+  models:
+  vectorstore:
