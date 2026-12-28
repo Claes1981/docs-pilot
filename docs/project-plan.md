@@ -45,7 +45,7 @@ Building on what I already have: Python, Docker, and GitHub. The Supervisor appr
 | 4 | `POST /ask` API + local LLM answers with citations |
 | 5 | Chat UI; evaluation set (20–30 questions) with retrieval hit-rate and citation checks |
 | 6 | Docker images, IaC, optional cloud deployment, README + docs; if time: retrieval experiment (chunk sizes 400/800/1200, vector vs keyword vs hybrid), or implement the provisioning and deployment in Terraform |
-| Break | |
+| Break (19 Dec–10 Jan) | Project work moved here: ingestion, `POST /ask`, chat UI, evaluation, IaC/README — the weeks 3–6 items done during the break, ahead of the week-7 report |
 | 7 | The report, final submission (14 Jan) |
 | 8 | Presentation, demo + opposition (19/21 Jan) |
 
@@ -62,3 +62,4 @@ If a piece is harder than expected, I build the smallest version first.
 | 2026-11-19 | Shifted the week-by-week plan one week: week 1 was idea exploration and direction approval; the build now runs weeks 2–6 | Week 1 was spent on the Perplexity.ai conversation and getting the direction approved; the plan was approved 19 Nov, in week 2 |
 | 2026-11-19 | Added Terraform as an extra option for the deployment, if there is time towards the end of the project | Perplexity.ai had suggested Terraform; Supervisor encouraged me in a voice meeting to try it if there is time |
 | 2026-12-02 | The week-2 Docker Compose skeleton is done in week 4 | The LIA internship search took weeks 2–3 — the plan's biggest risk; remaining weeks unchanged, overflow moves to the holiday break |
+| 2026-12-27 | Moved project work into the scheduled break (19 Dec–10 Jan): corpus committed, weeks 3–6 build work now happens during the break | No LIA internship found yet — the plan's biggest risk; items and order unchanged, only the dates moved |

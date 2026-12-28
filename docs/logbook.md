@@ -1,5 +1,12 @@
 # Logbook
 
+## 2026-12-27
+
+- **Done:** Chose the corpus domain (Docker + Kubernetes) and fetched 19 Markdown documents — 8 Docker pages (Apache 2.0) and 11 Kubernetes concepts pages (CC BY 4.0) — plus `docs/corpus/ATTRIBUTION.md`; stripped YAML front matter and Hugo shortcodes. Committed as `baa2885`. Also found that the ingest one-shot saw an empty corpus because Colima's default mount only covers `$HOME` and the repo lives under `/file-systems`; set up a dedicated `docspilot` Colima profile mounting only the repo root so the bind mount resolves.
+- **Learned:** What a doc corpus is.
+- **Next:** Ingestion pipeline during the break: chunk with overlap, embed, store in sqlite-vec, top-5 retrieval; then `POST /ask` with cited answers. Start writing my own retrieval test questions too.
+- **Decision:** Project work moved into the scheduled break (19 Dec–10 Jan) because no LIA internship has been found yet. The weeks 3–6 items now happen during the break, ahead of the week-7 report; items and order are unchanged, only the dates moved.
+
 ## 2026-12-02
 
 - **Done:** Built the Docker Compose skeleton: `docker-compose.yml` with three services (api on :8000, ui on :8080, one-shot ingest behind the `tools` profile), Dockerfiles in `deploy/{api,ui,ingest}`, and the `models/` + `docs/corpus/` directories. Verified that one `docker compose up -d --build` starts the whole stack, all endpoints respond, and the ingest one-shot runs and exits. What stopped me: nothing big, had to install `docker-compose-plugin` on Fedora, and one Docker Hub pull failed transiently (succeeded on retry).
