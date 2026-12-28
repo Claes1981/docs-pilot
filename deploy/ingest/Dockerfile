@@ -7,6 +7,6 @@ WORKDIR /app
 
 # TODO (week 3): requirements.txt (embedding runtime, vector store)
 
-COPY deploy/ingest/ingest.py .
+COPY deploy/ingest/ .
 
 CMD ["python", "ingest.py"]

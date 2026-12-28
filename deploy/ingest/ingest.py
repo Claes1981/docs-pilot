@@ -1,26 +1,33 @@
-"""DocsPilot ingest — skeleton (course week 2).
+"""DocsPilot ingest — week 3, chunking step.
 
-Week 3 replaces this with the real ingestion pipeline:
+Pipeline:
   1. read the markdown corpus from /docs
-  2. structural chunking on headers
-  3. embed the chunks (same embedding model as query time!)
-  4. write the vector index to /data
+  2. structural chunking on headers (chunker.chunk_corpus)
+  3. embed the chunks (same embedding model as query time!)  <- next
+  4. write the vector index to /data                          <- next
+
+For now this runs a dry-run chunking report only: no embeddings,
+no vector index. See chunker.py --help for tuning knobs.
 """
 
 import os
+import sys
+
+from chunker import _report, chunk_corpus
 
 
-def main():
+def main() -> None:
     docs_dir = os.environ.get("DOCS_DIR", "/docs")
-    count = 0
-    if os.path.isdir(docs_dir):
-        try:
-            count = sum(1 for f in os.listdir(docs_dir) if f.endswith(".md"))
-        except OSError as e:
-            print(f"Warning: could not list {docs_dir}: {e}")
-
-    print(f"Ingest skeleton: found {count} markdown document(s) in {docs_dir}.")
-    print("Week 3: chunk -> embed -> index.")
+    if not os.path.isdir(docs_dir):
+        print(f"Error: corpus directory {docs_dir} not found.")
+        sys.exit(1)
+    try:
+        corpus = chunk_corpus(docs_dir)
+    except RuntimeError as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+    _report(corpus, 512)
+    print("Dry run only: chunk -> embed -> index (embed/index next).")
 
 
 if __name__ == "__main__":
