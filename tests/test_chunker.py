@@ -159,10 +159,16 @@ class ReportAndMainTest(unittest.TestCase):
         corpus = {"a.md": [chunker.Chunk(source="a.md", text="hello world")]}
         out = io.StringIO()
         with redirect_stdout(out):
-            chunker._report(corpus, 512)
+            chunker.print_chunk_report(corpus, 512)
         self.assertIn("a.md: 1 chunk(s)", out.getvalue())
         self.assertIn("1 file(s), 1 chunk(s) total", out.getvalue())
         self.assertIn("(budget 512)", out.getvalue())
+
+    def test_report_handles_empty_corpus(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            chunker.print_chunk_report({}, 512)
+        self.assertIn("0 file(s), 0 chunk(s) total", out.getvalue())
 
     def test_main_report_mode(self):
         with tempfile.TemporaryDirectory() as d:

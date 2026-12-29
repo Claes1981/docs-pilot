@@ -13,13 +13,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "deploy" / "api"))
 
-from app import Handler  # noqa: E402
+from app import DocsPilotRequestHandler  # noqa: E402
 
 
 class ApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = HTTPServer(("127.0.0.1", 0), Handler)
+        cls.server = HTTPServer(("127.0.0.1", 0), DocsPilotRequestHandler)
         cls.port = cls.server.server_address[1]
         cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
         cls.thread.start()

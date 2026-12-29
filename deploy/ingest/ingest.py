@@ -13,7 +13,7 @@ no vector index. See chunker.py --help for tuning knobs.
 import os
 import sys
 
-from chunker import _report, chunk_corpus
+from chunker import DEFAULT_MAX_TOKENS, chunk_corpus, print_chunk_report
 
 
 def main() -> None:
@@ -23,10 +23,10 @@ def main() -> None:
         sys.exit(1)
     try:
         corpus = chunk_corpus(docs_dir)
-    except RuntimeError as e:
-        print(f"Error: {e}")
+    except RuntimeError as error:
+        print(f"Error: {error}")
         sys.exit(1)
-    _report(corpus, 512)
+    print_chunk_report(corpus, DEFAULT_MAX_TOKENS)
     print("Dry run only: chunk -> embed -> index (embed/index next).")
 
 
