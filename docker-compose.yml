@@ -1,9 +1,13 @@
-# DocsPilot stack — skeleton (course week 2).
-# All services run placeholders; the real code lands in weeks 3–4.
+# DocsPilot stack.
 #
 #   docker compose up -d              # start the stack (ui on :8080, api on :8000)
-#   docker compose run --rm ingest    # one-shot: ingest the document corpus
+#   docker compose run --rm ingest    # one-shot: chunk + embed the corpus
 #   docker compose down               # stop
+#
+# The GGUF models live in the named `models` volume; drop them in once, e.g.:
+#   docker compose up -d embedding
+#   docker cp embed-model.gguf docspilot-embedding:/models/embed-model.gguf
+#   docker compose restart embedding
 
 name: docspilot
 
@@ -26,21 +30,43 @@ services:
     # Week 3: FastAPI app + a llama.cpp server for the answer model
     # (started by an entrypoint script in the same container).
 
+  embedding:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: docspilot-embedding
+    volumes:
+      - models:/models
+    command:
+      - llama-server
+      - -m
+      - /models/embed-model.gguf
+      - --embedding
+      - --port
+      - "8080"
+    # llama.cpp HTTP embedding server (POST /v1/embeddings). The same
+    # model must be used at index and query time — see ingest.py.
+    # Exposed only on the compose network; ingest reaches it as
+    # http://embedding:8080.
+
   ingest:
     build:
       context: .
       dockerfile: deploy/ingest/Dockerfile
     container_name: docspilot-ingest
+    depends_on:
+      - embedding
     volumes:
       - ./docs/corpus:/docs:ro
       - models:/models
       - vectorstore:/data
     environment:
       - DOCS_DIR=/docs
+      - DATA_DIR=/data
       - EMBED_MODEL_PATH=/models/embed-model.gguf
+      - EMBEDDING_SERVER_URL=http://embedding:8080
+      - EMBEDDING_MODEL_NAME=qwen3-embedding-0.6b
     # One-shot job: docker compose run --rm ingest
-    # Week 3: structural chunking on Markdown headers -> embed -> index.
-    # The embedding model must stay identical at query time.
+    # Structural chunking on Markdown headers -> embed via the embedding
+    # service -> $DATA_DIR/embeddings.json. The vector index is next.
 
   ui:
     build:
