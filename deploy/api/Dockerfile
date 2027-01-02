@@ -7,7 +7,7 @@ WORKDIR /app
 # TODO (week 3): requirements.txt with fastapi, uvicorn, llama.cpp bindings
 # TODO (week 4): llama.cpp server binary (or image) for the answer model
 
-COPY deploy/api/app.py .
+COPY deploy/api/app.py deploy/api/retrieval.py ./
 
 EXPOSE 8000
 
